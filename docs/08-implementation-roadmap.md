@@ -16,7 +16,7 @@
 | 4. Message and reveal flow | **Implemented** | Atomic claim, edit-before-unlock, server-filtered public reveal; verified locally |
 | 5. Abuse and privacy hardening | **Implemented** | Turnstile, rate limits, security headers, sanitized logging, landing-only analytics; local checks pass |
 | 6. Verification | **In progress** | Unit/build/D1/API smoke complete; CI e2e, browser UX, and free-plan CPU measurement pending |
-| 7. Production launch | Not started | Requires Cloudflare account resources, real Turnstile widget, and launch gates |
+| 7. Production launch | **In progress** | D1 created and migrated; Worker deployed at `friendvent.tinycompressor.com`; Turnstile secret, hostname update, and production e2e verification pending |
 
 Evidence for implemented phases is recorded in the [local verification log](09-verification-log.md). The acceptance checkboxes below remain the definition of done; unchecked items are launch gates, not assumptions.
 

@@ -2,7 +2,7 @@
 
 Friendvent is a private, collaborative advent-style calendar for friends and family. A host creates a calendar, shares one invite link, and contributors claim days and write messages. Each message is revealed only on its unlock date, validated on the server.
 
-**Status:** architecture reset complete and core MVP implemented locally (2026-12-02). Production deployment is pending Cloudflare account setup and the launch gates in the verification log.
+**Status:** architecture reset complete and core MVP implemented locally (2026-12-02). First production deployment is live at **https://friendvent.tinycompressor.com** (2026-12-03); Turnstile secret and end-to-end production verification are pending.
 
 ## Stack
 

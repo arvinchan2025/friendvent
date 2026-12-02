@@ -101,11 +101,30 @@ Header checks on the Worker runtime:
 
 The OpenNext build and preview **happened to work** on this Windows machine with Node 22.12. The adapter still prints its official warning that Windows is not fully supported. Workers Builds (Linux) remains the production build path; do not treat this local success as a support guarantee.
 
-## 8. Not yet verified (launch gates)
+## 8. First production deployment (2026-12-03)
 
-- [ ] Remote D1 creation/migration and `wrangler secret put`.
-- [ ] Workers Builds deploy on Linux with Node 22.12.
-- [ ] Real Turnstile widget (action/hostname present, not test keys).
+| Item | Result |
+| --- | --- |
+| Production D1 | Created `friendvent-db` (`ff169f7c-0fd4-4445-bc64-ec699e50cb53`), region WEUR |
+| Production migration | `0001_initial.sql` applied; tables verified |
+| Worker | Deployed as `friendvent`, custom domain `https://friendvent.tinycompressor.com` |
+| Public health | `GET /api/health` → 200 `{"ok":true,"service":"friendvent"}` |
+| Create page | `GET /create` → 200 |
+| Worker startup | ~100–153 ms on the first deployments; bundle 5,516 KiB / 1,147 KiB gzip |
+| `workers.dev` | Disabled (`workers_dev=false`); also unreachable from the current China network |
+| Turnstile Site Key | Production key `0x4AAAAAAGc2MVJ_e-w1p8ie` used for the production build |
+| Turnstile Secret | **Not yet set** (`wrangler secret list` returned `[]`) |
+
+Deployment note: `wrangler deploy` delegates to `opennextjs-cloudflare deploy` when it detects an OpenNext project; that wrapper spawned Wrangler under the system Node 20 and failed. The successful deploy used `OPEN_NEXT_DEPLOY=true` with Node 22.12 to deploy the already-built `.open-next` bundle directly. Workers Builds on Linux remains the preferred repeatable path.
+
+Network note: from the current China network, `friendvent.arvinchan2023.workers.dev` resolves (via public DoH) to Cloudflare anycast addresses but TCP connections are reset/time out. The custom domain `friendvent.tinycompressor.com` is reachable and returned 200. This confirms risk R-09; use the custom domain for sharing.
+
+## 9. Not yet verified (launch gates)
+
+- [x] Remote D1 creation and migration.
+- [ ] Set the production Turnstile Secret and verify a real create/join/submit flow.
+- [ ] Add `friendvent.tinycompressor.com` to the Turnstile widget hostnames.
+- [ ] Workers Builds deploy on Linux with Node 22.12 (CLI deploy used instead).
 - [ ] CPU p50/p95 and `1102` rate on Workers Free; see risk R-01.
 - [ ] Automated CI e2e and concurrency test.
 - [ ] Safari/iOS cookie behavior for `__Host-` + `Secure` on localhost.

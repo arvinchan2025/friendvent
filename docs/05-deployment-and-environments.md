@@ -315,9 +315,11 @@ Rolling back code does **not** roll back D1 schema or data. Because migrations a
 
 ## 9. Custom domain and DNS
 
-- Initial deployment uses the free `*.workers.dev` hostname.
+- Current production URL: `https://friendvent.tinycompressor.com` (custom domain on the existing `tinycompressor.com` zone). `workers_dev=false`, so the `*.workers.dev` hostname is disabled.
+- `*.workers.dev` is **not reachable from the current China network** (public DNS resolves it, but TCP connections reset/time out). Use the custom domain for sharing. Do not assume workers.dev works for mainland users.
 - A custom domain requires a Cloudflare-managed zone (DNS/CDN free) and, if the domain is not already owned, a domain registration purchase. **Do not purchase a domain without user approval.**
-- Add the custom domain in Workers → Settings → Domains & Routes, then add it to the Turnstile widget and rebuild with the same site key.
+- Bind it in `wrangler.jsonc` with `routes: [{ pattern: "friendvent.tinycompressor.com", custom_domain: true }]` or via Workers → Settings → Domains & Routes.
+- Add the custom domain to the Turnstile widget hostnames. The site key does not need to be rebuilt; the Worker reads the request hostname at verification time.
 - HSTS can be enabled after the custom domain is stable; do not use `includeSubDomains` on a shared `workers.dev` parent.
 - DNS changes are outward-facing and should be confirmed before applying.
 
