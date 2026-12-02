@@ -1,0 +1,58 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "friendvent",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "friendvent-db",
+      // Replace with the id returned by: npx wrangler d1 create friendvent-db
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "RL_CREATE",
+      "namespace_id": "74101",
+      "simple": { "limit": 5, "period": 60 }
+    },
+    {
+      "name": "RL_JOIN",
+      "namespace_id": "74102",
+      "simple": { "limit": 10, "period": 60 }
+    },
+    {
+      "name": "RL_WRITE",
+      "namespace_id": "74103",
+      "simple": { "limit": 20, "period": 60 }
+    },
+    {
+      "name": "RL_PUBLIC",
+      "namespace_id": "74104",
+      "simple": { "limit": 120, "period": 60 }
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    // Keep only sanitized application logs. No automatic invocation logs,
+    // no traces (which could capture binding/query attributes), and no query
+    // strings in request URLs.
+    "redact_query_string": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": false
+    }
+  }
+}

@@ -1,0 +1,31 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+
+# opennext
+/.open-next/
+
+# wrangler / local d1
+/.wrangler/
+
+# env and secrets
+.env
+.env.local
+.env.*.local
+.dev.vars
+!.env.example
+!.dev.vars.example
+
+# testing and typescript incremental state
+/coverage/
+*.tsbuildinfo
+
+# logs and os
+*.log
+.DS_Store
+Thumbs.db
