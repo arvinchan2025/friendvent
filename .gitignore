@@ -25,7 +25,9 @@
 /coverage/
 *.tsbuildinfo
 
-# logs and os
+# logs, editors, and os
 *.log
+.idea/
+.vscode/
 .DS_Store
 Thumbs.db

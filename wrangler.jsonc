@@ -13,8 +13,7 @@
     {
       "binding": "DB",
       "database_name": "friendvent-db",
-      // Replace with the id returned by: npx wrangler d1 create friendvent-db
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "ff169f7c-0fd4-4445-bc64-ec699e50cb53",
       "migrations_dir": "migrations"
     }
   ],
