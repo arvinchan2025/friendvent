@@ -3,7 +3,7 @@
 - **日期：** 2026-12-03
 - **参考图：** `public/design/friendvent-design-reference.png`
 - **生产地址：** https://friendvent.tinycompressor.com
-- **当前生产版本：** `481d5692-9e91-4dae-8d7d-fd657431504a`
+- **当前生产版本：** `c5ee8ad8-f23d-4f5e-a8c5-70664446d0f2`
 
 ## 1. 参考图分析
 
@@ -43,16 +43,22 @@ Home hero
     PineGarland
     RibbonBow
     AdventCalendar (24 days)
-  PhonePreview
-    mini AdventCalendar
-    Day 1 note
-    Unlock CTA
+
+Mobile use-case section (#mobile-case)
+  MobileCase
+    copy + CTA
+    PhonePreview
+      mini AdventCalendar
+      Day 1 note
+      Unlock CTA
 
 Home sections
   How it works (3 cards)
   Private by design (#about)
 Footer
 ```
+
+首屏只保留品牌、创建入口和 24 格日历；手机预览移至首屏之后的独立使用案例区块，避免与主日历争夺视觉焦点。
 
 ## 3. 组件划分
 
@@ -62,7 +68,8 @@ Footer
 | `FestiveIcon` | `src/components/advent/FestiveIcon.tsx` | 14 种圣诞图标（树、蝴蝶结、雪花、拐杖糖、礼物、冬青、星星、袜子、雪人、热可可、花环、铃铛、驯鹿、爱心） |
 | `AdventCalendar` | `src/components/advent/AdventCalendar.tsx` | 24 格日历组件；支持 `days`、`variant`、`onDaySelect`、`locked` |
 | `AdventBoard` | `src/components/advent/AdventBoard.tsx` | 画框、松枝花环、蝴蝶结和日历组合 |
-| `PhonePreview` | `src/components/advent/PhonePreview.tsx` | 桌面端移动手机预览 |
+| `PhonePreview` | `src/components/advent/PhonePreview.tsx` | 移动端界面示例；只在后续案例区使用 |
+| `MobileCase` | `src/components/home/MobileCase.tsx` | 首屏之后的手机使用案例区块，含标题、说明、CTA 和手机预览 |
 | `Decorations` | `src/components/advent/Decorations.tsx` | 松枝、花环、蝴蝶结、爱心线稿、金色闪光 SVG |
 | `HeroDecor` | `src/components/home/HeroDecor.tsx` | 礼物、信封、手写便签、Polaroid、丝带等桌面装饰 |
 | `QuickCreate` | `src/components/QuickCreate.tsx` | 保留原有“输入名字 → 创建链接”功能，仅更新按钮文案和样式 |
@@ -93,10 +100,12 @@ type AdventDayData = {
 
 ## 5. 响应式
 
-- `>= 1200px`：左侧文案 + 中央日历板 + 右侧手机预览三列布局。
-- `900–1200px`：文案和日历板两列，手机预览换行居中。
-- `<= 900px`：单列，手机预览移到日历板下方；礼物/信封/Polaroid 等桌面装饰隐藏。
+- 首屏背景为全视口连续奶油色，body 使用固定径向渐变；hero 全宽展开，内容仍与页面栅格对齐。
+- `>= 1200px`：左侧品牌文案 + 右侧 24 格日历两列布局；手机预览不在首屏。
+- `900–1200px`：保持两列，日历按视口高度缩放。
+- `<= 900px`：单列，品牌、创建入口、日历依次排列；手机案例区在首屏之后单独堆叠。
 - `<= 640px`：标题缩小，快速创建输入框和按钮纵向排列，日历保持 4 列并缩小间距。
+- 手机案例区在桌面为左右两栏，在移动端为文案在上、手机在下。
 - 断点实测无横向溢出。
 
 ## 6. 验证结果
@@ -105,24 +114,28 @@ type AdventDayData = {
 | --- | --- |
 | `tsc --noEmit` | 通过 |
 | `vitest run` | 21 tests passed |
-| Next.js / OpenNext build | 通过 |
-| 生产 Worker | `481d5692-9e91-4dae-8d7d-fd657431504a` |
+| Next.js / OpenNext build | 通过；bundle 5,545.32 KiB / 1,154.70 KiB gzip |
+| 生产 Worker | `c5ee8ad8-f23d-4f5e-a8c5-70664446d0f2` |
 | 生产首页 `/` | 200 |
-| 生产 `/create` | 200 |
+| `/create`、`/join`、`/manage`、`/contribute`、`/claim` | 全部 200 |
 | 生产字体 | 计算样式为 `"Playfair Display Variable"` |
 | 生产 Site Key | 构建产物包含 `0x4AAAAAAGc2MVJ_e-w1p8ie`，不包含测试 Site Key |
 | 320px | `scrollWidth = 320`，无横向溢出 |
 | 390px | `scrollWidth = 390`，无横向溢出 |
 | 768px | `scrollWidth = 768`，无横向溢出 |
 | 1440px | `scrollWidth = 1440`，无横向溢出 |
+| 1440 × 900 首屏 | 24 格完整可见，`phoneInHero = false` |
+| 1920 × 1080 首屏 | 24 格完整可见，`phoneInHero = false` |
+| 390 × 844 首屏 | 无手机模型；手机案例位于 hero 之后 |
+| 手机案例 | 页面中仅 1 个 `.mobile-case .phone-preview` |
 | 24 格日历 | 桌面和手机均完整显示 4 × 6 |
 | 原有的创建/路由逻辑 | 未改动 API、D1 查询、认证、解锁逻辑 |
 
 截图核对：
 
-- 桌面 1440px：三列 hero、24 格日历、手机预览、礼物/信封/Polaroid 装饰。
-- 手机 390px：单列布局、4 列日历、完整 CTA、无横向滚动。
-- 320px：最小宽度下仍完整显示。
+- 桌面 1440 × 900：首屏为品牌、创建入口和完整 24 格日历，没有手机模型；背景连续无接缝。
+- 手机 390px：首屏无手机模型，向下滚动可看到独立的 “The same calendar, in their pocket.” 手机案例区。
+- 320px：最小宽度下仍完整显示，无横向滚动。
 
 ## 7. 已知功能问题（非视觉）
 

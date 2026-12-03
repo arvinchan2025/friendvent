@@ -3,8 +3,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { AdventBoard } from "@/components/advent/AdventBoard";
 import { FestiveIcon } from "@/components/advent/FestiveIcon";
 import { HeartDoodle } from "@/components/advent/Decorations";
-import { PhonePreview } from "@/components/advent/PhonePreview";
 import { HeroDecor } from "@/components/home/HeroDecor";
+import { MobileCase } from "@/components/home/MobileCase";
 import { QuickCreate } from "@/components/QuickCreate";
 
 export default function HomePage() {
@@ -14,7 +14,6 @@ export default function HomePage() {
 
       <main>
         <section className="hero hero--brand">
-          <div className="hero__scene" aria-hidden="true" />
           <HeroDecor />
 
           <div className="hero__grid">
@@ -42,14 +41,12 @@ export default function HomePage() {
             <div className="hero__center">
               <AdventBoard />
             </div>
-
-            <div className="hero__phone">
-              <PhonePreview />
-            </div>
           </div>
         </section>
 
         <div className="home-sections">
+          <MobileCase />
+
           <section className="section" id="how-it-works">
             <p className="section-kicker">How it works</p>
             <h2 className="section-title">Three small steps to a warmer December.</h2>
