@@ -31,6 +31,7 @@ Friendvent is a private, collaborative advent-style calendar for friends and fam
 | 7 | Risks and compatibility | [docs/07-risks-and-compatibility.md](docs/07-risks-and-compatibility.md) |
 | 8 | Implementation roadmap | [docs/08-implementation-roadmap.md](docs/08-implementation-roadmap.md) |
 | — | Local verification log | [docs/09-verification-log.md](docs/09-verification-log.md) |
+| — | 当前用户使用流程（中文） | [docs/10-user-flows.zh-CN.md](docs/10-user-flows.zh-CN.md) |
 
 Decisions are recorded as ADRs:
 
