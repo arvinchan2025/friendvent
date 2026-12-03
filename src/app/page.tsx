@@ -1,132 +1,120 @@
-import Link from "next/link";
 import { AnalyticsBeacon } from "@/components/AnalyticsBeacon";
-import { QuickCreate } from "@/components/QuickCreate";
 import { SiteHeader } from "@/components/SiteHeader";
-
-const previewDays = [
-  { day: 1, state: "open" },
-  { day: 2, state: "open" },
-  { day: 3, state: "sealed" },
-  { day: 4, state: "sealed" },
-  { day: 5, state: "sealed" },
-  { day: 6, state: "sealed" },
-  { day: 7, state: "sealed" },
-  { day: 8, state: "sealed" },
-];
+import { AdventBoard } from "@/components/advent/AdventBoard";
+import { FestiveIcon } from "@/components/advent/FestiveIcon";
+import { HeartDoodle } from "@/components/advent/Decorations";
+import { PhonePreview } from "@/components/advent/PhonePreview";
+import { HeroDecor } from "@/components/home/HeroDecor";
+import { QuickCreate } from "@/components/QuickCreate";
 
 export default function HomePage() {
   return (
-    <div className="page">
+    <div className="page page--home">
       <SiteHeader />
 
       <main>
-        <section className="hero hero--quick">
-          <div className="hero__copy">
-            <p className="hero__eyebrow">One name. One link. One small daily surprise.</p>
-            <h1 className="hero__title">
-              Type your name.
-              <br />
-              Get your calendar link.
-            </h1>
-            <p className="hero__lede">
-              Friendvent starts a 24-day calendar for you today. Share one link;
-              friends claim a day and write a note. Nothing opens early.
-            </p>
+        <section className="hero hero--brand">
+          <div className="hero__scene" aria-hidden="true" />
+          <HeroDecor />
 
-            <QuickCreate />
-
-            <p className="hero__note">
-              Already invited? Open the full link from your host — it signs you
-              in automatically. Prefer to choose a title, start date, or fewer
-              days?{" "}
-              <Link href="/create">Use advanced setup</Link>.
-            </p>
-          </div>
-
-          <div className="hero__aside" aria-hidden="true">
-            <div className="calendar-preview">
-              <div className="calendar-preview__top">
-                <span>December</span>
-                <span className="calendar-preview__badge">24 days</span>
-              </div>
-              <div className="calendar-preview__grid">
-                {previewDays.map((entry) => (
-                  <div
-                    key={entry.day}
-                    className={`mini-day mini-day--${entry.state}`}
-                  >
-                    <span className="mini-day__number">
-                      {String(entry.day).padStart(2, "0")}
-                    </span>
-                    {entry.state === "open" ? (
-                      <span className="mini-day__heart">♥</span>
-                    ) : (
-                      <span className="mini-day__seal" />
-                    )}
-                  </div>
-                ))}
-              </div>
-              <p className="calendar-preview__caption">
-                Today&apos;s note from <strong>Maya</strong>
+          <div className="hero__grid">
+            <div className="hero__copy">
+              <h1 className="hero__brand">Friendvent</h1>
+              <p className="hero__tagline">
+                A little surprise.
+                <br />
+                <span>A lot of friendship.</span>
+                <HeartDoodle className="hero__heart" />
               </p>
+              <p className="hero__lede">
+                Create a 24-day advent calendar for your friends, filled with
+                notes, memories, and warm wishes.
+              </p>
+
+              <QuickCreate />
+
+              <p className="hero__note">
+                Already invited? Open the full link from your host — it signs
+                you in automatically.
+              </p>
+            </div>
+
+            <div className="hero__center">
+              <AdventBoard />
+            </div>
+
+            <div className="hero__phone">
+              <PhonePreview />
             </div>
           </div>
         </section>
 
-        <section className="section" id="how-it-works">
-          <p className="section-kicker">How it works</p>
-          <h2 className="section-title">Less setup. More notes.</h2>
-          <div className="grid grid--three">
-            <article className="card">
-              <span className="step-number">01</span>
-              <h3>Enter a name</h3>
-              <p>
-                We create a 24-day calendar starting today, in your timezone,
-                and give you a private management link plus a shareable invite
-                link.
-              </p>
-            </article>
-            <article className="card">
-              <span className="step-number">02</span>
-              <h3>Friends claim a day</h3>
-              <p>
-                They open the invite, choose a display name, and pick an open
-                day. No account, password, or email required.
-              </p>
-            </article>
-            <article className="card">
-              <span className="step-number">03</span>
-              <h3>One note a day</h3>
-              <p>
-                Each note unlocks at midnight in the calendar&apos;s timezone.
-                Locked notes are never sent to the browser.
-              </p>
-            </article>
-          </div>
-        </section>
+        <div className="home-sections">
+          <section className="section" id="how-it-works">
+            <p className="section-kicker">How it works</p>
+            <h2 className="section-title">Three small steps to a warmer December.</h2>
+            <div className="grid grid--three">
+              <article className="card step-card">
+                <span className="step-card__icon step-card__icon--gold">
+                  <FestiveIcon name="gift" />
+                </span>
+                <span className="step-number">01</span>
+                <h3>Make your calendar</h3>
+                <p>
+                  Type your name and we&apos;ll start a 24-day calendar today, in
+                  your timezone, with a private management link and a shareable
+                  invite.
+                </p>
+              </article>
+              <article className="card step-card">
+                <span className="step-card__icon step-card__icon--green">
+                  <FestiveIcon name="holly" />
+                </span>
+                <span className="step-number">02</span>
+                <h3>Invite your people</h3>
+                <p>
+                  Friends open one link, choose a display name, and claim a day.
+                  No accounts, passwords, or email addresses.
+                </p>
+              </article>
+              <article className="card step-card">
+                <span className="step-card__icon step-card__icon--red">
+                  <FestiveIcon name="heart" />
+                </span>
+                <span className="step-number">03</span>
+                <h3>Open one a day</h3>
+                <p>
+                  Each note unlocks at midnight in the calendar&apos;s timezone.
+                  Locked notes never leave the database — not even hidden in the
+                  page.
+                </p>
+              </article>
+            </div>
+          </section>
 
-        <section className="section section--split">
-          <div>
-            <p className="section-kicker">Private by design</p>
-            <h2 className="section-title">A small circle, not a feed.</h2>
-            <p className="section-lede">
-              Friendvent is intentionally quiet. There is no public directory,
-              no account graph, and no advertising. Links are capabilities;
-              messages are revealed only by the server.
-            </p>
-          </div>
-          <ul className="privacy-list">
-            <li>No account, email address, or password.</li>
-            <li>Locked messages never leave the database.</li>
-            <li>Management, invite, and contributor links are stored as hashes.</li>
-            <li>Bot checks and rate limits protect every write path.</li>
-          </ul>
-        </section>
+          <section className="section section--split section--about" id="about">
+            <div>
+              <p className="section-kicker">Private by design</p>
+              <h2 className="section-title">A small circle, not a feed.</h2>
+              <p className="section-lede">
+                Friendvent is intentionally quiet. There is no public directory,
+                no account graph, and no advertising. Links are capabilities;
+                messages are revealed only by the server.
+              </p>
+            </div>
+            <ul className="privacy-list">
+              <li>No account, email address, or password.</li>
+              <li>Locked messages never leave the database.</li>
+              <li>Management, invite, and contributor links are stored as hashes.</li>
+              <li>Bot checks and rate limits protect every write path.</li>
+            </ul>
+          </section>
+        </div>
       </main>
 
-      <footer className="footer">
-        <span>Friendvent</span>
-        <span className="muted">A small calendar for a small circle.</span>
+      <footer className="footer footer--brand">
+        <span className="footer__brand">Friendvent</span>
+        <span className="footer__tagline">A little surprise. A lot of friendship.</span>
       </footer>
 
       <AnalyticsBeacon />

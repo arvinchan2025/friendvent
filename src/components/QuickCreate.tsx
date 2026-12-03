@@ -70,7 +70,7 @@ export function QuickCreate() {
 
   if (result) {
     return (
-      <section className="quick-result" aria-live="polite">
+      <section className="quick-result" id="create" aria-live="polite">
         <p className="section-kicker">Your calendar is ready</p>
         <h2 className="quick-result__title">Save these links.</h2>
         <p className="section-lede">
@@ -110,7 +110,7 @@ export function QuickCreate() {
   }
 
   return (
-    <form className="quick-form" onSubmit={submit}>
+    <form className="quick-form" id="create" onSubmit={submit}>
       <label className="sr-only" htmlFor="quick-name">
         Your name
       </label>
@@ -122,7 +122,7 @@ export function QuickCreate() {
           onChange={(event) => setName(event.target.value)}
           maxLength={40}
           autoComplete="given-name"
-          placeholder="Type your name"
+          placeholder="Your name"
           required
         />
         <button
@@ -132,7 +132,16 @@ export function QuickCreate() {
             submitting || !turnstileToken || name.trim().length === 0
           }
         >
-          {submitting ? "Creating…" : "Create my link"}
+          {submitting ? (
+            "Creating…"
+          ) : (
+            <>
+              Create Your Friendvent
+              <span className="quick-form__arrow" aria-hidden="true">
+                →
+              </span>
+            </>
+          )}
         </button>
       </div>
 

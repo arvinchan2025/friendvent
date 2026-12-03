@@ -114,7 +114,8 @@ export function TurnstileWidget({
   if (error) {
     return (
       <p className="field-error" role="alert">
-        The human check could not load. Disable script blockers and refresh.
+        The human check could not load. Refresh the page or try another
+        network.
       </p>
     );
   }
