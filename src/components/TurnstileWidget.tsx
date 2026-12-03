@@ -42,9 +42,11 @@ const devSiteKey = "1x00000000000000000000AA";
 
 export function TurnstileWidget({
   action,
+  appearance,
   onToken,
 }: {
   action: string;
+  appearance?: "always" | "execute" | "interaction-only";
   onToken: (token: string | null) => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -82,6 +84,7 @@ export function TurnstileWidget({
         widgetIdRef.current = window.turnstile.render(containerRef.current, {
           sitekey: siteKey,
           action,
+          appearance,
           theme: "auto",
           callback: (token) => callbackRef.current(token),
           "expired-callback": () => callbackRef.current(null),
@@ -106,7 +109,7 @@ export function TurnstileWidget({
         widgetIdRef.current = null;
       }
     };
-  }, [action, siteKey]);
+  }, [action, appearance, siteKey]);
 
   if (error) {
     return (
@@ -116,5 +119,12 @@ export function TurnstileWidget({
     );
   }
 
-  return <div ref={containerRef} className="turnstile-slot" />;
+  return (
+    <div
+      ref={containerRef}
+      className={`turnstile-slot${
+        appearance === "interaction-only" ? " turnstile-slot--compact" : ""
+      }`}
+    />
+  );
 }

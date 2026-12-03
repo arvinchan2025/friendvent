@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AnalyticsBeacon } from "@/components/AnalyticsBeacon";
+import { QuickCreate } from "@/components/QuickCreate";
 import { SiteHeader } from "@/components/SiteHeader";
 
 const previewDays = [
@@ -19,30 +20,26 @@ export default function HomePage() {
       <SiteHeader />
 
       <main>
-        <section className="hero">
+        <section className="hero hero--quick">
           <div className="hero__copy">
-            <p className="hero__eyebrow">A private calendar for your favourite people</p>
+            <p className="hero__eyebrow">One name. One link. One small daily surprise.</p>
             <h1 className="hero__title">
-              One message a day,
+              Type your name.
               <br />
-              from the people who know you.
+              Get your calendar link.
             </h1>
             <p className="hero__lede">
-              Make a calendar, send one link, and let friends fill the days.
-              Nothing opens early. No accounts, no app, no noise — just a small
-              daily surprise.
+              Friendvent starts a 24-day calendar for you today. Share one link;
+              friends claim a day and write a note. Nothing opens early.
             </p>
-            <div className="hero__actions">
-              <Link href="/create" className="button button--primary">
-                Create a calendar
-              </Link>
-              <a href="#how-it-works" className="button button--ghost">
-                How it works
-              </a>
-            </div>
+
+            <QuickCreate />
+
             <p className="hero__note">
-              Got an invite or management link? Open the full link from your host —
-              it signs you in automatically.
+              Already invited? Open the full link from your host — it signs you
+              in automatically. Prefer to choose a title, start date, or fewer
+              days?{" "}
+              <Link href="/create">Use advanced setup</Link>.
             </p>
           </div>
 
@@ -78,39 +75,31 @@ export default function HomePage() {
 
         <section className="section" id="how-it-works">
           <p className="section-kicker">How it works</p>
-          <h2 className="section-title">Small effort. Very good payoff.</h2>
-          <div className="grid grid--four">
+          <h2 className="section-title">Less setup. More notes.</h2>
+          <div className="grid grid--three">
             <article className="card">
               <span className="step-number">01</span>
-              <h3>Make the calendar</h3>
+              <h3>Enter a name</h3>
               <p>
-                Pick a start date, a timezone, and how many days you want to
-                celebrate. You choose the title and sign it with your name.
+                We create a 24-day calendar starting today, in your timezone,
+                and give you a private management link plus a shareable invite
+                link.
               </p>
             </article>
             <article className="card">
               <span className="step-number">02</span>
-              <h3>Send one link</h3>
+              <h3>Friends claim a day</h3>
               <p>
-                Friends open the invite, choose a display name, and pick a day.
-                No sign-up, no password, no email address.
+                They open the invite, choose a display name, and pick an open
+                day. No account, password, or email required.
               </p>
             </article>
             <article className="card">
               <span className="step-number">03</span>
-              <h3>Fill the days</h3>
+              <h3>One note a day</h3>
               <p>
-                Each friend writes one note. They can edit until their day
-                unlocks. You can see everything and fill any gaps.
-              </p>
-            </article>
-            <article className="card">
-              <span className="step-number">04</span>
-              <h3>Open one a day</h3>
-              <p>
-                The calendar reveals a message at midnight in your timezone.
-                Locked notes are never sent to the browser — not even hidden in
-                the page.
+                Each note unlocks at midnight in the calendar&apos;s timezone.
+                Locked notes are never sent to the browser.
               </p>
             </article>
           </div>
@@ -119,29 +108,19 @@ export default function HomePage() {
         <section className="section section--split">
           <div>
             <p className="section-kicker">Private by design</p>
-            <h2 className="section-title">Built for a small circle, not a feed.</h2>
+            <h2 className="section-title">A small circle, not a feed.</h2>
             <p className="section-lede">
-              Friendvent is intentionally quiet. There is no public directory, no
-              account graph, and no advertising. Messages are stored in Cloudflare
-              D1, protected by capability links and server-side unlock checks.
+              Friendvent is intentionally quiet. There is no public directory,
+              no account graph, and no advertising. Links are capabilities;
+              messages are revealed only by the server.
             </p>
           </div>
           <ul className="privacy-list">
             <li>No account, email address, or password.</li>
             <li>Locked messages never leave the database.</li>
-            <li>Links are secrets; the server stores only their hashes.</li>
+            <li>Management, invite, and contributor links are stored as hashes.</li>
             <li>Bot checks and rate limits protect every write path.</li>
           </ul>
-        </section>
-
-        <section className="section cta-band">
-          <div>
-            <p className="section-kicker">Ready when you are</p>
-            <h2 className="section-title">Start a calendar for your people.</h2>
-          </div>
-          <Link href="/create" className="button button--primary">
-            Create a calendar
-          </Link>
         </section>
       </main>
 

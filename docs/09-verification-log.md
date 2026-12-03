@@ -107,10 +107,12 @@ The OpenNext build and preview **happened to work** on this Windows machine with
 | --- | --- |
 | Production D1 | Created `friendvent-db` (`ff169f7c-0fd4-4445-bc64-ec699e50cb53`), region WEUR |
 | Production migration | `0001_initial.sql` applied; tables verified |
-| Worker | Deployed as `friendvent`, custom domain `https://friendvent.tinycompressor.com` |
+| Worker | Deployed as `friendvent`, custom domain `https://friendvent.tinycompressor.com`; current version `16ab9a91-1c9b-43fa-8d5f-19bb12f32237` |
 | Public health | `GET /api/health` → 200 `{"ok":true,"service":"friendvent"}` |
-| Create page | `GET /create` → 200 |
-| Worker startup | ~100–153 ms on the first deployments; bundle 5,516 KiB / 1,147 KiB gzip |
+| Homepage | `GET /` → 200; one-field quick-create flow (name → 24-day calendar starting today) |
+| Create page | `GET /create` → 200 (advanced setup) |
+| Worker startup | ~100–153 ms on the first deployments; bundle 5,524.75 KiB / 1,150.79 KiB gzip |
+| Protected write before secret | `POST /api/calendars` → 503 `temporarily_unavailable` (expected until `TURNSTILE_SECRET_KEY` is set) |
 | `workers.dev` | Disabled (`workers_dev=false`); also unreachable from the current China network |
 | Turnstile Site Key | Production key `0x4AAAAAAGc2MVJ_e-w1p8ie` used for the production build |
 | Turnstile Secret | **Not yet set** (`wrangler secret list` returned `[]`) |

@@ -10,8 +10,8 @@ export function SiteHeader() {
         <span className="brand__name">Friendvent</span>
       </Link>
       <nav className="site-nav" aria-label="Primary">
-        <Link href="/create">Create a calendar</Link>
         <Link href="/#how-it-works">How it works</Link>
+        <Link href="/create">Advanced setup</Link>
       </nav>
     </header>
   );
